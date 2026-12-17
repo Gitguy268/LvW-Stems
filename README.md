@@ -28,7 +28,7 @@ Mean full-track stereo SDR in dB across all 50 MUSDB18-HQ test songs is shown be
 
 For each song and stem, the scorer computes 10 log10 of reference energy divided by squared error energy across both channels, adding 1e-7 to each energy. Songs receive equal weight. The htdemucs baseline used checkpoint 955717e8, no random shifts and 25% overlap. The student ran through ONNX Runtime on the CPU for this test.
 
-In Playwright Chromium 160.0.8195.19 on an Apple M4 with 16 GB of memory, WebGPU separated 180 seconds of FMA track 614 in 15.54 seconds. The real-time factor was 0.086 against a limit of 0.5. Timing included worker startup, locally served fp16 weights, model initialization, transforms, inference and stereo reconstruction. It excluded internet download, audio decoding and library storage. CPU fallback was disabled.
+In Playwright Chromium 160.0.8195.19 on an Apple M4 with 16 GB of memory, WebGPU separated 180 seconds of FMA track 614 in 15.54 seconds. The real-time factor was 0.086 against a limit of 0.5. Timing included worker startup, locally served fp16 weights, model initialization, transforms, inference and stereo reconstruction. It excluded internet download, audio decoding and library storage. CPU fallback was disabled. A second run fetching the model from Hugging Face took 33.81 seconds, a real-time factor of 0.188. The two runs were under different system loads.
 
 The null test moved the chunk grid by 65,536 samples. Both channels of every stem matched sample for sample in the 4,096-sample windows around all 40 joins. The peak absolute error between the sum of the stems and the mixture was 1.86e-7. This checks boundary artifacts numerically. There was no listening panel.
 

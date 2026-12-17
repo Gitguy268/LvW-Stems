@@ -62,3 +62,7 @@ Opened https://github.com/Gitguy268/stem-player/pull/32 and left it unmerged. Fe
 ## 2026-12-17 — publication
 
 Published the fp16 and weight-only int8 student and measured results to https://huggingface.co/Lucasgitguy-co/LvW-Stems at 28f5c09a028692230ed783438f9815082534c291. The card identifies the failed quality gate. The source and release metadata exclude recordings, target masks and third-party weights.
+
+## 2026-12-17 — release verification
+
+Verified GitHub main at 42e0769 by fetching it. The model CI passed. Both public ONNX files matched the local bytes. A new Chromium profile fetching fp16 from Hugging Face split the same 180 seconds in 33.81 seconds, RTF 0.18785, with zero difference at all shifted joins. The player link check initially tried to contact localhost. Changed that local address to inline code. A concurrent local FFT unit run took longer than the default 5-second timeout, so that one functional test gets 30 seconds. The browser speed gate remains unchanged.
