@@ -1,0 +1,23 @@
+LvW-Stems
+
+Spleeter 4stems by Deezer is the teacher (MIT). Hennequin, Khlif, Voituret
+and Moussallam, JOSS, https://doi.org/10.21105/joss.02154
+The teacher uses Best-Practice/spleeter-4stems-onnx (Apache-2.0 conversion).
+The training pipeline follows Fleet-2's approach of filtering the source
+material and learning from a pinned teacher. No teacher weights are bundled.
+
+FMA by Defferrard, Benzi, Vandergheynst and Bresson, https://github.com/mdeff/fma
+Metadata CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+The excerpt credits, source paths, individual licences and file hashes are
+in credits.json. Excerpts were decoded to stereo and transformed into
+spectral features and pseudo-stem masks. Audio and masks are excluded.
+
+Evaluation only
+HT Demucs by Rouard, Massa and Défossez. Demucs code is MIT, Meta Platforms,
+Inc. and affiliates. The pretrained weights are for scientific use only.
+https://github.com/facebookresearch/demucs/issues/327
+
+MUSDB18-HQ by Rafii, Liutkus, Stöter, Mimilakis and Bittner, Zenodo.
+https://doi.org/10.5281/zenodo.3338373
+Educational and noncommercial research evaluation only. No audio from this
+dataset was used for training or validation or included in this repository.
