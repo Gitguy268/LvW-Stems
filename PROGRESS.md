@@ -27,3 +27,38 @@ Verified all 22 validation shards in danjacobellis/musdb18HQ at revision 7950781
 ## 2026-12-17 — integration in progress
 
 The player branch adds a shared WebGPU worker path and explicit same-origin fallback using onnxruntime-web in Node. Verified a server-side fp16 probe. The locked TypeScript 7 compiler made npm ci and typescript-eslint fail before source checks. Pinned TypeScript 6.0.3 to satisfy the installed linter. The full browser timing probe was stopped during heavy memory pressure, and will be run after training. Modal listed 26 volumes, none matching stems. No cloud compute used.
+
+## 2026-12-17 — player unit checks
+
+npm run verify passed with 56 tests including stereo overlap-add across a partial last chunk. Formatted two existing quote pairs in the rolling release workflow to satisfy the project's Prettier command. No release workflow behavior changed.
+
+## 2026-12-17 — browser fallback and model tests
+
+The deterministic export/reconstruction self-check passed. Playwright on the player build forced the local model fetch to fail. Both v1 and v2 sent zero requests to the inference endpoint without consent, then sent one chunk and saved a song after consent. This test used probe weights and measures routing only.
+
+## 2026-12-17 — Spleeter targets complete
+
+The first 1,024 selected FMA IDs had 1,019 distinct source hashes. Regenerated the manifest, excluding repeated hashes and replacing those five selections. Verified 1,024 distinct hashes, 928 CC BY and 96 CC0. The first 992 are for training (899 CC BY, 93 CC0, 11,862.61 seconds). The final 32 are for checkpoint selection. The initial data pass took 1,320.34 seconds, peak footprint 1,365,641,256 bytes. The cached deduplication pass took 22.71 seconds.
+
+## 2026-12-17 — baseline, training and export
+
+The 50-song baseline completed in 1,622.27 seconds, peak footprint 5,292,888,000 bytes. While the wrapper was running it was edited, causing a shell error after scoring. Verified both sets of 50 per-track results independently against the frozen manifest. Reran both scoring stages from their caches successfully.
+
+MPS training completed 6,000 steps, 8 excerpts per batch and 64 frames per excerpt in 256.59 seconds with peak footprint 4,846,604,032 bytes. Step 5,500 had the lowest validation loss, 0.71331. No Modal spending. Exported 19,014,539-byte fp16 and 9,629,674-byte weight-only int8 ONNX files. Both passed PyTorch parity checks on CPU and WebGPU.
+
+## 2026-12-17 — gate
+
+Full-track mean SDR for vocals, drums, bass and other, then the mean, in dB
+
+- htdemucs 8.70 / 9.94 / 8.71 / 6.19 / 8.38
+- LvW-Stems fp16 2.72 / 3.53 / 2.05 / 1.91 / 2.55
+
+All four stems failed the 2.00 dB gate. The student evaluation took 139.09 seconds. The M4 Chromium 160 WebGPU run on 180 seconds of FMA track 614 took 15.54 seconds with local weights, RTF 0.0863. Shifted joins nulled exactly on all stems. Peak mixture residual 1.86e-7. Trained server fallback passed on both devices, including the no-consent case. Release as experimental.
+
+## 2026-12-17 — pull request
+
+Opened https://github.com/Gitguy268/stem-player/pull/32 and left it unmerged. Fetched and checked the branch against local commit 3da5d11. npm ci and npm run verify passed from a clean install.
+
+## 2026-12-17 — publication
+
+Published the fp16 and weight-only int8 student and measured results to https://huggingface.co/Lucasgitguy-co/LvW-Stems at 28f5c09a028692230ed783438f9815082534c291. The card identifies the failed quality gate. The source and release metadata exclude recordings, target masks and third-party weights.

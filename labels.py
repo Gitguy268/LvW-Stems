@@ -44,6 +44,7 @@ def main(metadata, audio, limit):
         rows = [r for r in csv.DictReader(f) if allowed(r["license_url"]) and r["track_id"].isdecimal()]
     random.Random(42).shuffle(rows)
     credits = []
+    seen = set()
     for row in rows:
         key = row["track_id"]
         path = Path(audio) / f"{key}.mp3"
@@ -59,6 +60,8 @@ def main(metadata, audio, limit):
             continue
         credit = {k: row[k] for k in ("track_id", "track_title", "artist_name", "track_url", "license_url", "track_file")}
         credit.update(start=start, sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+        if credit["sha256"] in seen:
+            continue
         if not output.exists() or not output.with_suffix(".json").exists() or json.loads(output.with_suffix(".json").read_text()) != credit:
             proc = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(start), "-i",
                 str(path), "-t", "12", "-ar", "44100", "-ac", "2", "-f", "f32le", "-"], stdout=subprocess.PIPE)
@@ -71,6 +74,7 @@ def main(metadata, audio, limit):
                 np.save(f, targets(models, x))
             output.with_suffix(".tmp").replace(output)
             output.with_suffix(".json").write_text(json.dumps(credit))
+        seen.add(credit["sha256"])
         credits.append(credit)
         print(len(credits), key, flush=True)
     if len(credits) != int(limit):

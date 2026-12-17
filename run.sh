@@ -20,10 +20,13 @@ case "${1:-}" in
     /usr/bin/time -l python train.py "${2:-6000}" ;;
   export) python export.py ;;
   eval) /usr/bin/time -l python eval.py student ;;
+  browser)
+    export LVW_MODEL="$PWD/artifacts/lvw-stems-fp16.onnx"
+    node "${2:?player checkout}/scripts/check-lvw.mjs" "${3:?stereo song}" | tee browser.json ;;
   publish)
     if [[ -z "${HF_TOKEN:-}" && -f "$HOME/.cache/huggingface/token" ]]; then
       export HF_TOKEN="$(cat "$HOME/.cache/huggingface/token")"
     fi
     python publish.py ;;
-  *) echo 'install | test-data | baseline | data | train | export | eval | publish' >&2; exit 2 ;;
+  *) echo 'install | test-data | baseline | data | train | export | eval | browser | publish' >&2; exit 2 ;;
 esac
